@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Video Downloader</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="theme-blackblue">
+    <div class="container">
+        <h1>YouTube Video Downloader</h1>
+        
+        <!-- Theme Selector -->
+        <div class="theme-selector">
+            <label for="theme">Theme:</label>
+            <select id="theme" onchange="changeTheme(this.value)">
+                <option value="blackblue">Black+Blue</option>
+                <option value="light">Light</option>
+                <option value="dracula">Dracula</option>
+                <option value="cappuccino">Cappuccino</option>
+            </select>
+        </div>
+
+        <!-- Download Form -->
+        <div class="download-form">
+            <input type="text" id="youtubeUrl" placeholder="Enter YouTube URL here..." required>
+            <button id="downloadBtn">Download</button>
+            <div id="status" class="status"></div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="buttons">
+            <button onclick="openModal('manualModal')">Manual / How to Use</button>
+            <button onclick="openModal('aboutModal')">About / Donate</button>
+        </div>
+
+        <!-- Manual Modal -->
+        <div id="manualModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('manualModal')">&times;</span>
+                <h2>How to Use</h2>
+                <ol>
+                    <li>Copy the YouTube video URL you want to download</li>
+                    <li>Paste the URL in the input field above</li>
+                    <li>Click the Download button</li>
+                    <li>Wait for the download to complete</li>
+                    <li>Your video will automatically download to your device</li>
+                </ol>
+                <p>Note: Downloaded files are automatically deleted after 60 seconds for security.</p>
+            </div>
+        </div>
+
+        <!-- About Modal -->
+        <div id="aboutModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('aboutModal')">&times;</span>
+                <h2>About / Donate</h2>
+                <p>Created by JARELL PORTILLAS</p>
+                <div class="donation-info">
+                    <h3>Support this project:</h3>
+                    <p>GCash: 09123456789</p>
+                </div>9
+                <p class="disclaimer">
+                    This tool is for educational purposes only. Please respect copyright laws and YouTube's terms of service.
+                </p>
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
